@@ -1,6 +1,6 @@
 import {
   CmsApiError,
-  CmsNotConfiguredError,
+  CmsClient,
   type CmsClientEnv,
 } from '@lionrockjs/worker-cms-plugin';
 
@@ -14,18 +14,8 @@ export async function cmsContentLanguages(
   pluginId: string,
   pageType: string,
 ): Promise<string[]> {
-  if (!env.CMS_URL || !env.PLUGIN_SECRET) throw new CmsNotConfiguredError();
-
   const path = `/content-meta?types=${encodeURIComponent(pageType)}`;
-  const response = await fetch(`${env.CMS_URL.replace(/\/+$/, '')}/__cms${path}`, {
-    headers: {
-      'x-plugin-id': pluginId,
-      'x-plugin-secret': env.PLUGIN_SECRET,
-    },
-  });
-  if (!response.ok) throw new CmsApiError(response.status, 'content_meta_failed', 'GET', path);
-
-  const body = await response.json() as ContentMetaResponse;
+  const body = await new CmsClient(env, pluginId).request<ContentMetaResponse>('GET', path);
   if (!Array.isArray(body.languages)) {
     throw new CmsApiError(502, 'invalid_content_meta', 'GET', path);
   }
