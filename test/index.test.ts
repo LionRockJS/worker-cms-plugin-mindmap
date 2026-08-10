@@ -141,7 +141,7 @@ describe('view + asset serving', () => {
     expect(script).toContain("prefix + '.display_text|' + languageCode");
     expect(script).toContain("document.getElementById('mindmap-name')");
     expect(script).toContain("document.getElementById('mindmap-slug')");
-    expect(script).toContain('var slugEdited = false');
+    expect(script).toContain('var slugEdited = Boolean(slugInput.value)');
     expect(script).toContain(".replace(/[^a-z0-9]+/g, '-')");
     expect(script).toContain("saveButton.removeAttribute('formaction')");
     expect(script).toContain("'data-mm-node-action': kind");
@@ -354,7 +354,7 @@ describe('editor view override', () => {
     expect(html).toContain('name=".node[0]@id" value="root"');
     expect(html).toContain('name=".node[0].display_text|mis" value="Launch plan"');
     expect(html).toContain('id="mindmap-name"');
-    expect(html).toContain('text-2xl font-bold');
+    expect(html).toContain('text-[2rem] font-bold');
     expect(html).toContain('id="mindmap-slug"');
     expect(html).toContain('name="slug" value="launch-plan"');
     expect(html).not.toContain('<input type="hidden" name="slug"');

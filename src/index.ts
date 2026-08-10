@@ -16,6 +16,8 @@ import {
   CmsApiError,
   CmsClient,
   CmsNotConfiguredError,
+  handleTenantEnroll,
+  handleTenantRevoke,
   redirect,
   requireTenant,
   serveViewAsset,
@@ -45,6 +47,13 @@ export default {
   async fetch(request: Request, baseEnv: PluginEnv): Promise<Response> {
     const url = new URL(request.url);
     const path = url.pathname;
+
+    if (path === '/__plugin/tenants/enroll') {
+      return handleTenantEnroll(request, baseEnv, { pluginId: MANIFEST.id });
+    }
+    if (path === '/__plugin/tenants/revoke') {
+      return handleTenantRevoke(request, baseEnv);
+    }
 
     // Secret-authenticated host calls resolve their tenant (x-cms-tenant +
     // x-plugin-secret verified against the SAME registry row), then all

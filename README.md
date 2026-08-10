@@ -85,14 +85,11 @@ static heading and boxed Name field.
 1. Deploy: `npm install && npm run deploy`, then
    `wrangler secret put PLUGIN_SECRET` (must match the secret the CMS holds
    for this plugin).
-2. Host CMS `wrangler.toml`:
-   ```toml
-   [[services]]
-   binding = "PLUGIN_MINDMAP"
-   service = "worker-cms-plugin-mindmap"
-   ```
-   and add the binding name to the `PLUGINS` var.
-3. In the CMS admin, register the plugin, then **approve the editor asset**
+2. Register the deployed HTTPS Worker URL under **Admin → Plugins → Register
+   plugin**. The manifest is `trusted-ui` + `autoTenant`; CMS Connect enrolls it
+   through the tenant endpoint and stores the dedicated per-CMS secret in
+   `TENANTS` KV. `CMS_URL` + `PLUGIN_SECRET` remain a single-tenant fallback.
+3. In the CMS admin, **approve the editor asset**
    under Plugins → mindmap → assets (`/assets/mindmap-editor.js`). Until it is
    approved — and again after every deploy that changes the file — the admin
    falls back to the raw-JSON editor.

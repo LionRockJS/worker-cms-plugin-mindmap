@@ -43,10 +43,11 @@
   var nameInput = document.getElementById('mindmap-name');
   var slugInput = document.getElementById('mindmap-slug');
 
-  // Inline Page Identity Header: mirror the Event create view. The slug tracks
-  // the title until the editor explicitly changes the slug in this session.
+  // Inline Page Identity Header: mirror the CMS editor. A stored slug is
+  // treated as intentional; new pages keep tracking the title until the slug
+  // is edited explicitly.
   if (nameInput && slugInput) {
-    var slugEdited = false;
+    var slugEdited = Boolean(slugInput.value);
     slugInput.addEventListener('input', function () { slugEdited = true; });
     nameInput.addEventListener('input', function () {
       if (slugEdited) return;

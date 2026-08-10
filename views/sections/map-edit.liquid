@@ -20,8 +20,15 @@
   <fieldset{% if readOnly %} disabled{% endif %} style="border:0;padding:0;margin:0;min-width:0">
     {%- comment -%} Inline Page Identity Header: editable title + slash-prefixed slug. {%- endcomment -%}
     <div class="mb-4">
-      <input id="mindmap-name" class="block w-full border-0 p-0 bg-transparent text-2xl font-bold text-gray-900 focus:outline-none focus:ring-0" name="name" value="{{ name }}" required maxlength="200" autocomplete="off" placeholder="Mind map name">
-      {% if cmsEditor %}<div class="text-gray-500 font-mono text-xs mt-1 w-full flex">/<input id="mindmap-slug" class="font-mono text-xs border-0 w-full bg-transparent focus:outline-none focus:ring-0" name="slug" value="{{ slug }}" required autocomplete="off" placeholder="slug"></div>{% endif %}
+      <label for="mindmap-name" class="sr-only">Mind map name</label>
+      <input id="mindmap-name" class="max-w-full border-b border-transparent bg-transparent p-0 text-[2rem] font-bold text-gray-900 focus:border-indigo-500 focus:outline-none" name="name" value="{{ name }}" style="width: max(16rem, {{ name | size | plus: 2 }}ch);" required maxlength="200" autocomplete="off" placeholder="Mind map name">
+      {% if cmsEditor %}
+      <div class="flex min-w-0 flex-wrap items-center gap-1 text-xs font-mono text-gray-500">
+        <span class="shrink-0">/</span>
+        <label for="mindmap-slug" class="sr-only">Slug</label>
+        <input id="mindmap-slug" class="min-w-[10rem] flex-1 border-b border-transparent bg-transparent p-0 font-mono text-xs focus:border-indigo-500 focus:outline-none" name="slug" value="{{ slug }}" required autocomplete="off" placeholder="slug">
+      </div>
+      {% endif %}
       {% unless readOnly %}
       <div class="mt-2 flex flex-wrap items-center gap-2">
         <p class="text-sm text-gray-500">Tab adds a child, Enter adds a sibling, double-click edits text and translations, Delete removes a branch. Drag a node onto another node to move it.</p>

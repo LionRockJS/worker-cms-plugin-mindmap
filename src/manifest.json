@@ -2,6 +2,7 @@
   "id": "mindmap",
   "name": "Mind Maps",
   "version": "0.1.0",
+  "trustLevel": "trusted-ui",
   "autoTenant": true,
   "nav": [
     { "label": "Mind Maps", "href": "maps", "roles": ["admin", "editor", "moderator"] }
