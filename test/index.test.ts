@@ -34,7 +34,10 @@ function env(overrides: Partial<PluginEnv> = {}): PluginEnv {
   return { VIEWS: views(), CMS_URL: 'https://cms.example.com', PLUGIN_SECRET: SECRET, ...overrides };
 }
 
-function adminRequest(path: string, init: RequestInit = {}, user?: Record<string, unknown>): Request {
+// The identity the CMS forwards; interactive calls without one are denied.
+const ADMIN_USER = { id: '1', name: 'Admin', role: 'admin', permissions: [] };
+
+function adminRequest(path: string, init: RequestInit = {}, user: Record<string, unknown> | null = ADMIN_USER): Request {
   const headers = new Headers(init.headers);
   headers.set('x-plugin-secret', SECRET);
   if (user) headers.set('x-cms-user', JSON.stringify(user));
@@ -223,6 +226,17 @@ describe('maps list', () => {
       env(),
     );
     expect(response.status).toBe(403);
+  });
+
+  it('denies a request with no, unreadable or role-less user identity', async () => {
+    const calls = mockCms(() => ({ pages: [mindmapPage()], total: 1 }));
+    const missing = adminRequest('/__plugin/admin/maps', {}, null);
+    const malformed = adminRequest('/__plugin/admin/maps', { headers: { 'x-cms-user': '{not json' } }, null);
+    const roleless = adminRequest('/__plugin/admin/maps', {}, { id: '5', role: '', permissions: ['mindmap:write'] });
+    for (const request of [missing, malformed, roleless]) {
+      expect((await plugin.fetch(request, env())).status).toBe(403);
+    }
+    expect(calls).toHaveLength(0);
   });
 });
 

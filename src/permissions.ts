@@ -10,9 +10,10 @@ export function mindmapAccessForRequest(request: Request): MindmapAccess {
   const roles = cmsUserRoles(request);
   const permissions = cmsUserPermissions(request);
 
-  // Direct secret-authenticated calls predate x-cms-user forwarding in tests
-  // and local tooling. Treat those as trusted full-access calls.
-  if (!roles.length) return { ...FULL_ACCESS };
+  // The CMS forwards x-cms-user on every interactive call. A missing,
+  // unreadable or role-less header is not a trusted caller: deny it, so a
+  // proxy or host change that drops the header fails closed.
+  if (!roles.length) return { ...NO_ACCESS };
   if (roles.includes('admin') || roles.includes('editor')) return { ...FULL_ACCESS };
 
   const canEdit = permissions.includes('mindmap:write');
