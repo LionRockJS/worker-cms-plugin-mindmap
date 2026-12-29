@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import worker from '../src/index';
+import worker from './signed-worker';
 import { defaultNodes, nodeItemsFromNodes, nodesFromLect, parseMapData } from '../src/maps';
 import { renderView } from '../src/templates/liquid';
 
@@ -346,7 +346,8 @@ describe('editor view override', () => {
     expect(metadataCalls.map((call) => call.path)).toContain('/__cms/content-meta?types=mindmap');
     const metadataCall = metadataCalls.find((call) => call.path.startsWith('/__cms/content-meta'))!;
     expect(metadataCall.headers.get('x-plugin-id')).toBe('mindmap');
-    expect(metadataCall.headers.get('x-plugin-secret')).toBe(SECRET);
+    expect(metadataCall.headers.get('x-plugin-secret')).toBeNull();
+    expect(metadataCall.headers.get('x-cms-signature')).toMatch(/^v1=/);
     expect(Object.fromEntries(data.cmsFields.map((field) => [field.name, field.value]))).toMatchObject({
       '.node[0]@id': 'root',
       '.node[0]@parent': '',

@@ -59,7 +59,7 @@ this index.
 This is a separate Cloudflare Worker from the host CMS:
 
 - **Host → plugin**: the CMS proxies `/admin/plugins/mindmap/<rest>` to this
-  Worker's `/__plugin/admin/<rest>` with `x-plugin-secret` + `x-cms-user`,
+  Worker's `/__plugin/admin/<rest>` with `x-cms-signature` + `x-cms-user`,
   and wraps `x-cms-chrome: 1` fragments in the admin shell.
 - **Page edit override**: `editViews: ["mindmap"]` makes the CMS request
   `/__plugin/edit` for existing mind-map pages. The enhanced form posts to the

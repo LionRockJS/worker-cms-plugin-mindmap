@@ -7,7 +7,7 @@
 // items as an interactive SVG mind map (list + editor).
 //
 // Host → plugin: the CMS proxies /admin/plugins/mindmap/<rest> to
-// /__plugin/admin/<rest> with x-plugin-secret + x-cms-user. Plugin → host:
+// /__plugin/admin/<rest> with x-cms-signature + x-cms-user. Plugin → host:
 // pages are read/written through the Plugin API at {CMS_URL}/__cms/*.
 // ============================================================
 
@@ -56,7 +56,7 @@ export default {
     }
 
     // Secret-authenticated host calls resolve their tenant (x-cms-tenant +
-    // x-plugin-secret verified against the SAME registry row), then all
+    // x-cms-signature verified against the SAME registry row), then all
     // downstream code runs against a tenant-scoped env.
     let env = baseEnv;
     const secretRequired = path.startsWith('/__plugin/admin') || path === '/__plugin/edit';
@@ -152,3 +152,5 @@ function wantsJson(url: URL): boolean {
   const format = url.searchParams.get('format')?.trim().toLowerCase();
   return format === 'json' || (url.searchParams.has('json') && json !== '0' && json !== 'false');
 }
+
+export { CmsReplay } from '@lionrockjs/worker-cms-plugin';
