@@ -249,11 +249,12 @@ describe('create', () => {
       throw new Error(`unexpected ${method} ${url.pathname}`);
     });
     const response = await plugin.fetch(
-      adminRequest('/__plugin/admin/maps/new', { method: 'POST', body: new URLSearchParams({ name: 'Roadmap' }) }),
+      adminRequest('/__plugin/admin/maps/new', { method: 'POST', body: new URLSearchParams({ name: 'Roadmap' }) }, { ...ADMIN_USER, acting_token: 'map-proof' }),
       env(),
     );
     expect(response.status).toBe(302);
     expect(response.headers.get('location')).toBe('/admin/pages/77/edit?return_to=%2Fadmin%2Fplugins%2Fmindmap%2Fmaps');
+    expect(calls[0].headers.get('x-acting-user-token')).toBe('map-proof');
     const created = calls[0].body as { page_type: string; name: string; lect: { node: unknown[] } };
     expect(created.page_type).toBe('mindmap');
     expect(created.name).toBe('Roadmap');

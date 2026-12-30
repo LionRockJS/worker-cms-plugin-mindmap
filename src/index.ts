@@ -17,6 +17,7 @@ import {
   CmsClient,
   CmsNotConfiguredError,
   handleTenantEnroll,
+  parseCmsUser,
   handleTenantRevoke,
   redirect,
   requireTenant,
@@ -119,7 +120,7 @@ async function handleAdmin(request: Request, env: PluginEnv, url: URL): Promise<
 
   let cms: CmsClient;
   try {
-    cms = new CmsClient(env, 'mindmap');
+    cms = new CmsClient(env, 'mindmap').withActingUser(parseCmsUser(request.headers.get('x-cms-user')));
   } catch (error) {
     if (error instanceof CmsNotConfiguredError) return errorPanel(env.VIEWS, error.message, jsonOnly);
     throw error;
